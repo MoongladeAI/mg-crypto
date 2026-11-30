@@ -1,0 +1,22 @@
+[package]
+name = "mg-jcs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Strict RFC 8785 JSON Canonicalization Scheme (JCS) with bounds enforcement and duplicate key rejection"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/MoongladeAI/mg-crypto"
+readme = "README.md"
+keywords = ["jcs", "rfc8785", "canonicalization", "crypto", "json"]
+categories = ["cryptography", "encoding"]
+
+[dependencies]
+serde = { version = "=1.0.229", default-features = false, features = ["alloc"] }
+serde_json = { version = "=1.0.151", default-features = false, features = ["alloc", "float_roundtrip"] }
+serde_jcs = "=0.2.0"
+
+[dev-dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+
+[lints.rust]
+unsafe_code = "forbid"

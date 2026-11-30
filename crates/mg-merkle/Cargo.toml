@@ -1,0 +1,20 @@
+[package]
+name = "mg-merkle"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Strict RFC 6962 and RFC 9162 Merkle Tree audit paths, inclusion proofs, and root hashing"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/MoongladeAI/mg-crypto"
+readme = "README.md"
+keywords = ["merkle", "rfc6962", "rfc9162", "transparency", "crypto"]
+categories = ["cryptography", "data-structures"]
+
+[dependencies]
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+hex = "=0.4.3"
+
+[lints.rust]
+unsafe_code = "forbid"

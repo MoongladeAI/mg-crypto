@@ -1,0 +1,23 @@
+[package]
+name = "mg-ed25519"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Strict RFC 8032 Ed25519 digital signature generation and verification with domain-separated framing"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/MoongladeAI/mg-crypto"
+readme = "README.md"
+keywords = ["ed25519", "rfc8032", "signatures", "crypto", "authentication"]
+categories = ["cryptography"]
+
+[dependencies]
+ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["std"] }
+sha2 = "=0.10.9"
+subtle = { version = "=2.6.1", default-features = false }
+zeroize = "=1.8.2"
+
+[dev-dependencies]
+hex = "=0.4.3"
+
+[lints.rust]
+unsafe_code = "forbid"

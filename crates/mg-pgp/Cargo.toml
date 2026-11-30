@@ -1,0 +1,20 @@
+[package]
+name = "mg-pgp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Strict RFC 4880 and RFC 9580 OpenPGP packet parsing, Radix-64 ASCII armor, and CRC-24 checksum verification"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/MoongladeAI/mg-crypto"
+readme = "README.md"
+keywords = ["openpgp", "pgp", "rfc4880", "rfc9580", "crypto"]
+categories = ["cryptography", "encoding"]
+
+[dependencies]
+subtle = { version = "=2.6.1", default-features = false }
+
+[dev-dependencies]
+hex = "=0.4.3"
+
+[lints.rust]
+unsafe_code = "forbid"

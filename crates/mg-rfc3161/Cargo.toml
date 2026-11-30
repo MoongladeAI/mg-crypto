@@ -1,0 +1,20 @@
+[package]
+name = "mg-rfc3161"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Strict RFC 3161 and RFC 5816 Time-Stamp Protocol (TSP) DER ASN.1 parser, token verifier, and request builder"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/MoongladeAI/mg-crypto"
+readme = "README.md"
+keywords = ["rfc3161", "timestamp", "tsp", "der", "asn1"]
+categories = ["cryptography", "encoding"]
+
+[dependencies]
+serde = { version = "=1.0.229", default-features = false, features = ["alloc", "derive"] }
+serde_json = { version = "=1.0.151", default-features = false, features = ["alloc"] }
+subtle = { version = "=2.6.1", default-features = false }
+sha2 = "=0.10.9"
+
+[lints.rust]
+unsafe_code = "forbid"
