@@ -27,6 +27,7 @@ fn test_rfc8785_duplicate_key_rejected() {
 }
 
 #[test]
+#[allow(clippy::approx_constant)]
 fn test_rfc8785_numbers_and_floats() {
     let val = json!({
         "integer": 100,
@@ -65,7 +66,7 @@ fn test_rfc8785_depth_limit() {
     for _ in 0..40 {
         deep_json.push_str(r#"{"nested":"#);
     }
-    deep_json.push_str("1");
+    deep_json.push('1');
     for _ in 0..40 {
         deep_json.push('}');
     }

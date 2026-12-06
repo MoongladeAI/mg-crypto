@@ -17,10 +17,22 @@
 
 namespace MgMerkle
 
+deriving instance Repr for ByteArray
+
 /-- A 32-byte cryptographic hash digest, modeled abstractly or as a byte array. -/
 structure Hash where
   bytes : ByteArray
   deriving Repr, BEq, DecidableEq
+
+instance : ReflBEq Hash where
+  rfl {a} := by
+    cases a
+    exact beq_self_eq_true (α := ByteArray) _
+
+instance : LawfulBEq Hash where
+  eq_of_beq {a b} h := by
+    cases a; cases b
+    exact congrArg Hash.mk (eq_of_beq h)
 
 /-- RFC 6962 Domain Separation Prefixes -/
 def LEAF_PREFIX : UInt8 := 0x00
@@ -30,7 +42,7 @@ def NODE_PREFIX : UInt8 := 0x01
 theorem domain_prefix_distinct : LEAF_PREFIX ≠ NODE_PREFIX := by
   decide
 
-/-- Abstract cryptographic hash function interface satisfying RFC 6962 domain prefixes. -/
+-- Abstract cryptographic hash function interface satisfying RFC 6962 domain prefixes.
 variable (hash_fn : ByteArray → Hash)
 
 /-- RFC 6962 Leaf Hash: hash_leaf(data) = SHA-256(0x00 || data) -/
@@ -48,14 +60,8 @@ def hash_children (left right : Hash) : Hash :=
 theorem prefix_framing_disjoint (data : ByteArray) (left right : Hash) :
     ByteArray.mk #[LEAF_PREFIX] ++ data ≠ ByteArray.mk #[NODE_PREFIX] ++ left.bytes ++ right.bytes := by
   intro h
-  have h_len1 : (ByteArray.mk #[LEAF_PREFIX] ++ data).size > 0 := by
-    simp [ByteArray.size_mk]
-  have h_len2 : (ByteArray.mk #[NODE_PREFIX] ++ left.bytes ++ right.bytes).size > 0 := by
-    simp [ByteArray.size_mk]
-  have h_get0 : (ByteArray.mk #[LEAF_PREFIX] ++ data).get! 0 = LEAF_PREFIX := by
-    rfl
-  have h_get1 : (ByteArray.mk #[NODE_PREFIX] ++ left.bytes ++ right.bytes).get! 0 = NODE_PREFIX := by
-    rfl
+  have h_get0 : (ByteArray.mk #[LEAF_PREFIX] ++ data).get! 0 = LEAF_PREFIX := rfl
+  have h_get1 : (ByteArray.mk #[NODE_PREFIX] ++ left.bytes ++ right.bytes).get! 0 = NODE_PREFIX := rfl
   have h_eq : LEAF_PREFIX = NODE_PREFIX := by
     rw [← h_get0, ← h_get1, h]
   exact domain_prefix_distinct h_eq
@@ -78,7 +84,7 @@ structure AuditStep where
   deriving Repr, BEq, DecidableEq
 
 /-- The audit path (proof sequence) from a leaf up to the root. -/
-def AuditPath := List AuditStep
+abbrev AuditPath := List AuditStep
 
 /-- 
   Verify inclusion: folds the audit path starting from `hash_leaf(data)` up to the expected root.
@@ -102,14 +108,14 @@ def MerkleTree.leaves : MerkleTree → List ByteArray
 /-- 
   Construct a valid audit path for a leaf given a tree and proof that the leaf exists at a path.
 -/
-def MerkleTree.generate_path (target : ByteArray) : MerkleTree → Option AuditPath
+def MerkleTree.generate_path (hash_fn : ByteArray → Hash) (target : ByteArray) : MerkleTree → Option AuditPath
   | .leaf data =>
       if data == target then some [] else none
   | .node l r =>
-      match l.generate_path target with
+      match l.generate_path hash_fn target with
       | some path => some (path ++ [⟨r.root hash_fn, false⟩])
       | none =>
-          match r.generate_path target with
+          match r.generate_path hash_fn target with
           | some path => some (path ++ [⟨l.root hash_fn, true⟩])
           | none => none
 
@@ -132,10 +138,9 @@ theorem inclusion_proof_soundness
         unfold verify_inclusion
         unfold List.foldl
         unfold MerkleTree.root
-        have h_data : (data == target) = true := h_eq
-        have h_deq : data = target := of_decide_eq_true h_data
+        have h_deq : data = target := of_decide_eq_true (by simpa using h_eq)
         rw [h_deq]
-        simp
+        exact beq_self_eq_true _
       · contradiction
   | node l r ih_l ih_r =>
       unfold MerkleTree.generate_path at h_gen
@@ -144,31 +149,32 @@ theorem inclusion_proof_soundness
         injection h_gen with h_path
         rw [← h_path]
         unfold verify_inclusion
-        unfold MerkleTree.root
-        -- Fold across appended sibling step
+        dsimp only
         rw [List.foldl_append]
-        unfold List.foldl
-        simp
+        simp only [List.foldl_cons, List.foldl_nil]
         have ih := ih_l p_l h_l
         unfold verify_inclusion at ih
-        simp at ih
-        rw [ih]
-        simp
+        dsimp only at ih
+        have h_eq_l : List.foldl (fun current step => if step.is_left = true then hash_children hash_fn step.sibling_hash current else hash_children hash_fn current step.sibling_hash) (hash_leaf hash_fn target) p_l = MerkleTree.root hash_fn l :=
+          eq_of_beq ih
+        rw [h_eq_l]
+        simp [MerkleTree.root]
       · rename_i h_none
         split at h_gen
         · rename_i p_r h_r
           injection h_gen with h_path
           rw [← h_path]
           unfold verify_inclusion
-          unfold MerkleTree.root
+          dsimp only
           rw [List.foldl_append]
-          unfold List.foldl
-          simp
+          simp only [List.foldl_cons, List.foldl_nil]
           have ih := ih_r p_r h_r
           unfold verify_inclusion at ih
-          simp at ih
-          rw [ih]
-          simp
+          dsimp only at ih
+          have h_eq_r : List.foldl (fun current step => if step.is_left = true then hash_children hash_fn step.sibling_hash current else hash_children hash_fn current step.sibling_hash) (hash_leaf hash_fn target) p_r = MerkleTree.root hash_fn r :=
+            eq_of_beq ih
+          rw [h_eq_r]
+          simp [MerkleTree.root]
         · contradiction
 
 end MgMerkle
