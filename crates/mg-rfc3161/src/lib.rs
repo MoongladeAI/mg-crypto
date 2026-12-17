@@ -382,6 +382,9 @@ pub fn decode_generalized_time(elem: &DerElement<'_>) -> Result<String, Rfc3161E
         });
     }
 
+    if !elem.value.is_ascii() {
+        return Err(Rfc3161Error::DerInvalidTime("non-ASCII GeneralizedTime"));
+    }
     let s = core::str::from_utf8(elem.value)
         .map_err(|_| Rfc3161Error::DerInvalidTime("non-ASCII GeneralizedTime"))?;
 
@@ -964,6 +967,19 @@ mod tests {
             value: b"20261102195000.120Z",
         };
         let err = decode_generalized_time(&time_elem).expect_err("Must reject fractional trailing zero");
+        assert_eq!(err.error_code(), ERR_TSR_DER_INVALID_TIME);
+    }
+
+    #[test]
+    fn test_rfc3161_non_ascii_generalized_time_rejected_without_panic() {
+        // Multi-byte UTF-8 (15 bytes: 7x 'é' + 'Z') passes from_utf8() and len >= 14,
+        // and must return Err instead of panicking on &without_z[0..4].
+        let time_elem = DerElement {
+            tag: TAG_GENERALIZED_TIME,
+            header_len: 2,
+            value: "aéééééééZ".as_bytes(),
+        };
+        let err = decode_generalized_time(&time_elem).expect_err("Must reject non-ASCII GeneralizedTime");
         assert_eq!(err.error_code(), ERR_TSR_DER_INVALID_TIME);
     }
 

@@ -55,9 +55,8 @@ pub fn verify_pure(
     message: &[u8],
     signature: &Signature,
 ) -> Result<(), Ed25519Error> {
-    use ed25519_dalek::Verifier;
     verifying_key
-        .verify(message, signature)
+        .verify_strict(message, signature)
         .map_err(|_| Ed25519Error::VerificationFailed)
 }
 

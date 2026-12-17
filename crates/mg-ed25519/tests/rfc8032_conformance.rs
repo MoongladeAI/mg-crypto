@@ -75,3 +75,21 @@ fn test_tampered_signature_rejected() {
         Ed25519Error::VerificationFailed
     );
 }
+
+#[test]
+fn test_small_order_public_key_rejected() {
+    // Identity point on Curve25519 (order 1): (x=0, y=1) -> little-endian 0x01 followed by 31 zero bytes.
+    // Under non-strict verify(), R = identity, s = 0 satisfies [s]B = R + [k]A (0 = 0 + 0).
+    let mut identity_bytes = [0u8; 32];
+    identity_bytes[0] = 0x01;
+    let pk = mg_ed25519::parse_public_key(&identity_bytes).unwrap();
+
+    let mut sig_bytes = [0u8; 64];
+    sig_bytes[0] = 0x01; // R = identity, s = 0
+    let sig = parse_signature(&sig_bytes).unwrap();
+
+    assert_eq!(
+        verify_pure(&pk, b"forged message", &sig).unwrap_err(),
+        Ed25519Error::VerificationFailed
+    );
+}
