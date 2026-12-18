@@ -41,3 +41,10 @@ All cryptographic algorithms and serialization formats implemented in this repos
 ## License
 
 Licensed under the permissive **MIT License**. See [LICENSE](LICENSE) for details.
+
+
+## Quick Start (`crates.io`)
+
+```bash
+cargo add mg-jcs mg-ed25519 mg-merkle mg-pgp mg-rfc3161
+```
