@@ -1,0 +1,21 @@
+[package]
+name = "mg-pqc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Domain-separated post-quantum & hybrid (Ed25519 + ML-DSA-65) signature wrapper traits for mg-crypto."
+
+[features]
+default = []
+# Opt-in pure-Rust FIPS 204 backend (RustCrypto ml-dsa).
+ml-dsa = ["dep:ml-dsa"]
+
+[dependencies]
+ml-dsa = { version = "0.1.3", optional = true }
+
+[lints]
+workspace = true

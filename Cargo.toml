@@ -6,6 +6,7 @@ members = [
     "crates/mg-merkle",
     "crates/mg-rfc3161",
     "crates/mg-pgp",
+    "crates/mg-pqc",
 ]
 
 [workspace.package]
