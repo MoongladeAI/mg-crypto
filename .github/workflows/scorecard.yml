@@ -1,11 +1,10 @@
 name: OpenSSF Scorecard
-
 on:
   branch_protection_rule:
   schedule:
-    - cron: '0 7 * * 1'
+    - cron: '30 1 * * 6'
   push:
-    branches: [main]
+    branches: ["main"]
 
 permissions: read-all
 
@@ -16,15 +15,22 @@ jobs:
     permissions:
       security-events: write
       id-token: write
+      contents: read
+      actions: read
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+
+      - name: Run analysis
+        uses: ossf/scorecard-action@v2.4.0
         with:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
-      - uses: github/codeql-action/upload-sarif@v3
+
+      - name: Upload to code-scanning
+        uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: results.sarif
