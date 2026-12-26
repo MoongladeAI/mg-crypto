@@ -11,7 +11,7 @@ keywords = ["merkle", "rfc6962", "rfc9162", "transparency", "crypto"]
 categories = ["cryptography", "data-structures"]
 
 [dependencies]
-sha2 = "=0.10.9"
+sha2 = "=0.11.3"
 
 [dev-dependencies]
 hex = "=0.4.3"
