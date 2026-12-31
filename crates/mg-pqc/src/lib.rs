@@ -5,6 +5,9 @@
 
 #![forbid(unsafe_code)]
 
+pub mod kem;
+pub mod slh;
+
 /// Domain separator preventing cross-protocol hybrid signature replay.
 pub const HYBRID_DOMAIN_PREFIX: &[u8] = b"MOONGLADE-PQC-HYBRID-V1\0";
 
