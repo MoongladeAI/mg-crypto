@@ -5,6 +5,8 @@
 
 #![forbid(unsafe_code)]
 
+#[cfg(feature = "hybrid-v2")]
+pub mod hybrid_v2;
 pub mod kem;
 pub mod slh;
 
