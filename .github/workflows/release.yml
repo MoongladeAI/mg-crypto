@@ -27,7 +27,7 @@ jobs:
           cd dist
           sha256sum *.crate > SHA256SUMS
           echo "hashes=$(base64 -w0 SHA256SUMS)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: crate-tarballs
           path: dist/
