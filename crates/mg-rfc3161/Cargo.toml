@@ -1,6 +1,6 @@
 [package]
 name = "mg-rfc3161"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.90"
 description = "Strict RFC 3161 and RFC 5816 Time-Stamp Protocol (TSP) DER ASN.1 parser, token verifier, and request builder"
