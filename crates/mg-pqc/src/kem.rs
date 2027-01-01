@@ -1,7 +1,7 @@
 //! Domain-separated NIST FIPS 203 (`ML-KEM`, formerly CRYSTALS-Kyber) wrapper traits.
 //!
 //! This module implements **no** custom lattice cryptography.
-//! Callers bind audited FIPS 203 backends (e.g., RustCrypto `ml-kem`) via
+//! Experimental interfaces only. Callers bind their own FIPS 203 backends (e.g., RustCrypto `ml-kem`) via
 //! [`KemEncapsulator`] and [`KemDecapsulator`].
 
 #![forbid(unsafe_code)]
@@ -70,13 +70,13 @@ impl KemEnvelope {
     }
 }
 
-/// Trait implemented by audited FIPS 203 encapsulation backends.
+/// Trait implemented by FIPS 203 encapsulation backends.
 pub trait KemEncapsulator {
     fn algorithm(&self) -> KemAlgorithm;
     fn encapsulate(&self, encapsulation_key: &[u8]) -> Result<(KemEnvelope, [u8; ML_KEM_SS_LEN]), PqcError>;
 }
 
-/// Trait implemented by audited FIPS 203 decapsulation backends.
+/// Trait implemented by FIPS 203 decapsulation backends.
 pub trait KemDecapsulator {
     fn algorithm(&self) -> KemAlgorithm;
     fn decapsulate(&self, envelope: &KemEnvelope) -> Result<[u8; ML_KEM_SS_LEN], PqcError>;

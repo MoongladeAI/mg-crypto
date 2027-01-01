@@ -1,5 +1,8 @@
 //! Hybrid V2 against the RFC 10073 authors' vector, plus the RT-09 regressions.
 
+// Checks that V1 signatures are not accepted as V2, so it names V1.
+#![allow(deprecated)]
+
 use std::collections::HashMap;
 
 use ed25519_dalek::Signer as _;

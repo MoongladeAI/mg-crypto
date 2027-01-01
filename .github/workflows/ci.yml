@@ -20,7 +20,7 @@ jobs:
       - name: Run workspace tests
         run: cargo test --workspace
       - name: Run real post-quantum backend tests
-        run: cargo test -p mg-pqc --features hybrid-v2 --locked
+        run: cargo test -p mg-pqc --features hybrid-v2,experimental --locked
       - name: Check docs.rs build
         run: cargo doc --no-deps --workspace
 

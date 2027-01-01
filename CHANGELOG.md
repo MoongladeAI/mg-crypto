@@ -1,6 +1,13 @@
 # Changelog
 
-All crates share the workspace version 0.1.0 except where noted.
+Crates are at 0.1.0 except where noted.
+
+## mg-pqc 0.1.0-beta.1 (not yet published)
+
+- `hybrid-v2` is on by default.
+- Hybrid V1 items are deprecated.
+- The ML-KEM and SLH-DSA interfaces moved behind the `experimental` feature.
+- Documentation states that neither this crate nor its ML-DSA backend has been independently audited.
 
 ## Unreleased
 

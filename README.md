@@ -18,7 +18,7 @@ Every component in this repository is built under three foundational engineering
 | [`mg-merkle`](crates/mg-merkle) | **RFC 6962 / 9162** | Certificate Transparency Merkle trees; domain-separated leaf (`0x00`) and node (`0x01`) hashing; audit path inclusion proofs. | **Lean 4 (`proofs/MerkleProof.lean`)** |
 | [`mg-rfc3161`](crates/mg-rfc3161) | **RFC 3161 / 5816** | Zero-allocation ASN.1 DER parser; Time-Stamp Protocol request builder and token verifier; constant-time digest matching. | Specification Model |
 | [`mg-pgp`](crates/mg-pgp) | **RFC 4880 / 9580** | OpenPGP v4 Ed25519 detached signature parser; Radix-64 ASCII armor decoding; CRC-24 checksum verification. | Specification Model |
-| [`mg-pqc`](crates/mg-pqc) | **FIPS 204 / RFC 10073** | Hybrid Ed25519 + ML-DSA-65 signatures (`hybrid-v2` feature); both must verify. Preliminary ML-KEM and SLH-DSA traits. | RFC 10073 known-answer test |
+| [`mg-pqc`](crates/mg-pqc) | **FIPS 204 / RFC 10073** | Hybrid Ed25519 + ML-DSA-65 signatures (beta); both must verify. ML-KEM and SLH-DSA interfaces only, behind `experimental`. | RFC 10073 known-answer test |
 
 ---
 
@@ -50,5 +50,5 @@ Licensed under the permissive **MIT License**. See [LICENSE](LICENSE) for detail
 cargo add mg-jcs mg-ed25519 mg-merkle mg-pgp mg-rfc3161
 
 # Hybrid post-quantum signatures
-cargo add mg-pqc --git https://github.com/MoongladeAI/mg-crypto --features hybrid-v2
+cargo add mg-pqc --git https://github.com/MoongladeAI/mg-crypto
 ```

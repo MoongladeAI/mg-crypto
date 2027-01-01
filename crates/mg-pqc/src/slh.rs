@@ -1,7 +1,7 @@
 //! Domain-separated NIST FIPS 205 (`SLH-DSA`, formerly SPHINCS+) wrapper traits.
 //!
 //! This module implements **no** custom hash-based cryptography.
-//! Callers bind audited FIPS 205 backends (e.g., RustCrypto `slh-dsa`) via
+//! Experimental interfaces only. Callers bind their own FIPS 205 backends (e.g., RustCrypto `slh-dsa`) via
 //! [`SlhSigner`] and [`SlhVerifier`].
 
 #![forbid(unsafe_code)]
@@ -42,13 +42,13 @@ pub fn frame_slh_message(message: &[u8]) -> Vec<u8> {
     framed
 }
 
-/// Trait implemented by audited FIPS 205 signing backends.
+/// Trait implemented by FIPS 205 signing backends.
 pub trait SlhSigner {
     fn algorithm(&self) -> SlhAlgorithm;
     fn sign(&self, framed_message: &[u8]) -> Result<Vec<u8>, PqcError>;
 }
 
-/// Trait implemented by audited FIPS 205 verification backends.
+/// Trait implemented by FIPS 205 verification backends.
 pub trait SlhVerifier {
     fn algorithm(&self) -> SlhAlgorithm;
     fn verify(&self, framed_message: &[u8], signature: &[u8]) -> bool;
