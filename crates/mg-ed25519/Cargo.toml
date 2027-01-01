@@ -14,7 +14,7 @@ categories = ["cryptography"]
 ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["std"] }
 sha2 = "=0.10.9"
 subtle = { version = "=2.6.1", default-features = false }
-zeroize = "=1.8.2"
+zeroize = "=1.9.2"
 
 [dev-dependencies]
 hex = "=0.4.3"
