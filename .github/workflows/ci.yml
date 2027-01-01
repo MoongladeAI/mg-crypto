@@ -57,3 +57,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: obi1kenobi/cargo-semver-checks-action@ca1782ea2c032f531b2c3fc696c447fa4962536d # v2
+        with:
+          # mg-pqc has no crates.io release to compare against yet. Remove once published.
+          exclude: mg-pqc
