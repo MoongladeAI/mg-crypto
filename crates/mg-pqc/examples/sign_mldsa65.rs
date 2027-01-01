@@ -5,6 +5,9 @@
 //!
 //! Never prints private key or seed material.
 
+// Exercises the deprecated V1 framing.
+#![allow(deprecated)]
+
 use std::env;
 use std::fs;
 use std::path::PathBuf;

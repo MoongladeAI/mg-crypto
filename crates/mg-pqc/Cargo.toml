@@ -1,16 +1,18 @@
 [package]
 name = "mg-pqc"
-version.workspace = true
+version = "0.2.0-beta.1"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
 homepage.workspace = true
-description = "Domain-separated post-quantum & hybrid (Ed25519 + ML-DSA-65) signature wrapper traits for mg-crypto."
+description = "Beta: hybrid Ed25519 + ML-DSA-65 signatures (RFC 10073). Not independently audited."
 
 [features]
-default = []
+default = ["hybrid-v2"]
+# ML-KEM and SLH-DSA interfaces only; no implementation.
+experimental = []
 # Opt-in pure-Rust FIPS 204 backend (RustCrypto ml-dsa).
 ml-dsa = ["dep:ml-dsa"]
 # Hybrid V2: RFC 10073 composite ML-DSA-65 + Ed25519, bound to both public keys.

@@ -57,7 +57,7 @@ fn main() -> Result<(), String> {
     let sk = SigningKey::<MlDsa65>::from_seed(&seed.into());
     let vk_bytes = sk.verifying_key().encode();
 
-    fs::write(&sk_path, &seed).map_err(|e| format!("write sk failed: {e}"))?;
+    fs::write(&sk_path, seed).map_err(|e| format!("write sk failed: {e}"))?;
     fs::write(&pk_path, to_hex(&vk_bytes)).map_err(|e| format!("write pk failed: {e}"))?;
 
     println!("Generated FIPS 204 ML-DSA-65 keypair for '{label}':");

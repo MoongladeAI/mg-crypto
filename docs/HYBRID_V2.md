@@ -1,6 +1,6 @@
 # Hybrid V2 signatures
 
-`mg_pqc::hybrid_v2` (feature `hybrid-v2`) signs a message with ML-DSA-65 and Ed25519 together. Both must verify.
+`mg_pqc::hybrid_v2` (feature `hybrid-v2`, on by default) signs a message with ML-DSA-65 and Ed25519 together. Both must verify.
 
 It replaces the V1 format (`MOONGLADE-PQC-HYBRID-V1\0 || message`), which did not tie a signature to its two public keys. V1 stays in the crate so existing signatures can be checked. Do not create new ones.
 

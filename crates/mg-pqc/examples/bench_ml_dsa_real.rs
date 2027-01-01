@@ -5,6 +5,9 @@
 //! cargo run --release --manifest-path Cargo.toml -p mg-pqc --features ml-dsa --example bench_ml_dsa_real
 //! ```
 
+// Exercises the deprecated V1 framing.
+#![allow(deprecated)]
+
 use std::time::Instant;
 
 use mg_pqc::{

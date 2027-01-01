@@ -1,16 +1,24 @@
 //! Domain-separated post-quantum and hybrid (`Ed25519 + ML-DSA-65`) signature wrapper traits.
 //!
 //! This crate intentionally implements **no** custom lattice cryptography.
-//! Callers bind audited FIPS 204 (`ML-DSA-65`) backends via [`PqcSigner`] and [`PqcVerifier`].
+//! Use [`hybrid_v2`] for new signatures. The optional backend is RustCrypto `ml-dsa`,
+//! which has **never been independently audited**, and neither has this crate.
 
 #![forbid(unsafe_code)]
+// The deprecated V1 items are still implemented here.
+#![allow(deprecated)]
 
 #[cfg(feature = "hybrid-v2")]
 pub mod hybrid_v2;
+// Interfaces only: no ML-KEM implementation is included.
+#[cfg(feature = "experimental")]
 pub mod kem;
+// Interfaces only: no SLH-DSA implementation is included.
+#[cfg(feature = "experimental")]
 pub mod slh;
 
 /// Domain separator preventing cross-protocol hybrid signature replay.
+#[deprecated(note = "Hybrid V1 does not bind signatures to public keys. Use hybrid_v2 for new signatures.")]
 pub const HYBRID_DOMAIN_PREFIX: &[u8] = b"MOONGLADE-PQC-HYBRID-V1\0";
 
 /// Expected size of a classical Ed25519 signature (RFC 8032).
@@ -39,24 +47,25 @@ pub enum PqcError {
     BackendError(&'static str),
 }
 
-/// Trait implemented by audited classical Ed25519 verifiers.
+/// Trait implemented by classical Ed25519 verifiers.
 pub trait ClassicalVerifier {
     fn verify_ed25519(&self, framed_message: &[u8], signature: &[u8; ED25519_SIG_LEN]) -> bool;
 }
 
-/// Trait implemented by audited post-quantum signers (e.g., RustCrypto `ml-dsa`).
+/// Trait implemented by post-quantum signers (e.g., RustCrypto `ml-dsa`).
 pub trait PqcSigner {
     fn algorithm(&self) -> PqcAlgorithm;
     fn sign(&self, framed_message: &[u8]) -> Result<Vec<u8>, PqcError>;
 }
 
-/// Trait implemented by audited post-quantum verifiers (e.g., RustCrypto `ml-dsa`).
+/// Trait implemented by post-quantum verifiers (e.g., RustCrypto `ml-dsa`).
 pub trait PqcVerifier {
     fn algorithm(&self) -> PqcAlgorithm;
     fn verify(&self, framed_message: &[u8], signature: &[u8]) -> bool;
 }
 
 /// Combined classical + post-quantum hybrid signature envelope.
+#[deprecated(note = "Hybrid V1 does not bind signatures to public keys. Use hybrid_v2 for new signatures.")]
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct HybridSignature {
     pub algorithm: PqcAlgorithm,
@@ -65,6 +74,7 @@ pub struct HybridSignature {
 }
 
 /// Frame an arbitrary payload with the immutable hybrid domain separator.
+#[deprecated(note = "Hybrid V1 does not bind signatures to public keys. Use hybrid_v2 for new signatures.")]
 pub fn frame_hybrid_message(message: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(HYBRID_DOMAIN_PREFIX.len() + message.len());
     out.extend_from_slice(HYBRID_DOMAIN_PREFIX);
@@ -75,6 +85,7 @@ pub fn frame_hybrid_message(message: &[u8]) -> Vec<u8> {
 /// Verify that **both** the classical Ed25519 and post-quantum signatures succeed.
 ///
 /// Fails closed if either component is invalid or has an unexpected length.
+#[deprecated(note = "Hybrid V1 does not bind signatures to public keys. Use hybrid_v2 for new signatures.")]
 pub fn verify_hybrid(
     message: &[u8],
     sig: &HybridSignature,
@@ -163,6 +174,7 @@ pub mod ml_dsa_backend {
 }
 
 #[cfg(test)]
+#[allow(deprecated)]
 mod tests {
     use super::*;
 
